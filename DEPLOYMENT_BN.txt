@@ -1,0 +1,28 @@
+GEOVEX WEBSITE DEPLOYMENT — বাংলা নির্দেশিকা
+=============================================
+
+১) https://github.com এ গিয়ে একটি account খুলুন বা Login করুন।
+২) New repository তৈরি করুন: geovex-survey-engineering
+৩) এই ZIP থেকে index.html, README.txt, supabase_schema.sql ফাইল repository-র root-এ Upload files দিয়ে upload করুন।
+৪) https://dash.cloudflare.com এ Login করুন।
+৫) Workers & Pages > Create application > Pages > Connect to Git নির্বাচন করুন।
+৬) GitHub authorize করে geovex-survey-engineering repository নির্বাচন করুন।
+৭) Build settings:
+   Framework preset: None
+   Production branch: main
+   Build command: exit 0
+   Build output directory: /
+৮) Save and Deploy চাপুন। Deploy সফল হলে Cloudflare একটি https://PROJECT.pages.dev URL দেবে।
+
+SUPABASE DATABASE
+১) https://supabase.com এ Free project তৈরি করুন।
+২) SQL Editor খুলে supabase_schema.sql-এর সম্পূর্ণ SQL paste করে Run করুন।
+৩) Authentication > Users থেকে প্রথম admin account তৈরি করুন।
+৪) SQL Editor-এ ওই account-এর UUID দিয়ে profiles টেবিলে role='admin' করুন।
+৫) কখনো service_role key ওয়েবসাইটের HTML/JavaScript-এ বসাবেন না।
+
+সতর্কতা:
+এই ZIP-এর Student Login এখন Preview মাত্র; Supabase Auth যুক্ত না হওয়া পর্যন্ত আসল Login চালু নয়।
+Payment verification, Gmail reminder, online exam, certificates ও admin approval পরবর্তী ধাপে
+নিরাপদভাবে যুক্ত করতে হবে। শিক্ষার্থীর আসল তথ্য নেওয়ার আগে RLS policy পরীক্ষা করুন।
+Supabase Free plan-এ সীমা আছে এবং দীর্ঘদিন নিষ্ক্রিয় থাকলে project pause হতে পারে।
