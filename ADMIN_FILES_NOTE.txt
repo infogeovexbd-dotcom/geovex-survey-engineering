@@ -1,0 +1,1 @@
+The existing Admin Panel files admin.html and admin.js are included in this package and retained from the repository's geovex-phase1-redesign branch source. Do not remove them. Existing Courses tab remains in Admin for compatibility, although Training is not shown on the Phase 1 public website.

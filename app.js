@@ -1,13 +1,89 @@
-document.getElementById("year").textContent=new Date().getFullYear();
-const menu=document.getElementById("menuBtn"),nav=document.getElementById("nav");
-if(menu&&nav){menu.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));}
-const supa=(window.GEOVEX_SUPABASE_URL&&window.GEOVEX_SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(window.GEOVEX_SUPABASE_URL,window.GEOVEX_SUPABASE_ANON_KEY):null;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function loadPublicContent(){if(!supa)return;
- const [s,p,c]=await Promise.all([supa.from('services').select('title,description').order('created_at'),supa.from('projects').select('title,category,description,image_url').order('created_at'),supa.from('courses').select('title,description,fee').order('created_at')]);
- if(!s.error&&s.data?.length){document.getElementById('servicesList').innerHTML=s.data.map((x,i)=>`<article class="service"><div class="symbol">${['⌖','◉','✣','▦','▤','⌘'][i%6]}</div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></article>`).join('');}
- if(!p.error&&p.data?.length){document.getElementById('projectsList').innerHTML=p.data.map((x,i)=>`<div class="project p${i%3+1}" ${x.image_url?`style="background-image:linear-gradient(0deg,rgba(5,20,40,.78),rgba(5,20,40,.08)),url('${esc(x.image_url)}');background-size:cover;background-position:center"`:''}><span>${esc(x.category||'PROJECT')}</span><h3>${esc(x.title)}</h3><p>${esc(x.description||'')}</p></div>`).join('');}
- if(!c.error&&c.data?.length){document.getElementById('coursesList').innerHTML=c.data.map((x,i)=>`<article class="course ${i===2?'featured':''}"><span class="tag">GEOVEX TRAINING</span><h3>${esc(x.title)}</h3><div class="price">৳${Number(x.fee||0).toLocaleString('en-BD')}</div><p>${esc(x.description)}</p></article>`).join('');}
-}
-loadPublicContent();
-const form=document.getElementById('inquiryForm');if(form)form.addEventListener('submit',async e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const item={name:v('inqName'),phone:v('inqPhone'),service:v('inqService'),message:v('inqMessage')};if(supa){const {error}=await supa.from('inquiries').insert(item);if(error)console.warn('Inquiry database save:',error.message);}const text=`GEOVEX Survey & Engineering Inquiry\nName: ${item.name}\nPhone: ${item.phone}\nService: ${item.service}\nMessage: ${item.message}`;window.open('https://wa.me/8801608489646?text='+encodeURIComponent(text),'_blank','noopener');});
+document.addEventListener("DOMContentLoaded", () => {
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const menu = document.getElementById("menuBtn");
+  const nav = document.getElementById("nav");
+  if (menu && nav) {
+    menu.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menu.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    }));
+  }
+
+  const supa = (window.GEOVEX_SUPABASE_URL && window.GEOVEX_SUPABASE_ANON_KEY && window.supabase)
+    ? window.supabase.createClient(window.GEOVEX_SUPABASE_URL, window.GEOVEX_SUPABASE_ANON_KEY)
+    : null;
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+
+  async function loadServices() {
+    if (!supa) return;
+    const { data, error } = await supa.from("services").select("title,description").order("created_at");
+    if (error || !data?.length) return;
+    const host = document.getElementById("servicesList");
+    if (!host) return;
+    const icons = ["⌖","◎","▧","⌗","▤","⌘"];
+    host.innerHTML = data.map((item, i) =>
+      `<article class="service-card"><span class="service-icon">${icons[i % icons.length]}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`
+    ).join("");
+  }
+
+  async function loadProjects() {
+    if (!supa) return;
+    const { data, error } = await supa.from("projects").select("title,category,description,image_url").order("created_at", {ascending:false});
+    if (error || !data?.length) return;
+    const host = document.getElementById("projectsList");
+    if (!host) return;
+    const classes = ["project-one","project-two","project-three"];
+    host.innerHTML = data.map((item, i) => {
+      const image = item.image_url && /^https:\/\/[^\s"'<>]+$/i.test(item.image_url)
+        ? ` style="background-image:linear-gradient(0deg,rgba(5,20,40,.82),rgba(5,20,40,.12)),url('${esc(item.image_url)}');background-size:cover;background-position:center"`
+        : "";
+      return `<article class="project-card ${classes[i % classes.length]}"${image}><span>${esc(item.category || "PROJECT")}</span><h3>${esc(item.title)}</h3></article>`;
+    }).join("");
+  }
+
+  loadServices();
+  loadProjects();
+
+  const form = document.getElementById("inquiryForm");
+  if (form) form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const value = id => document.getElementById(id).value.trim();
+    const item = {
+      name: value("inqName"),
+      phone: value("inqPhone"),
+      service: value("inqService"),
+      message: value("inqMessage")
+    };
+    if (!item.name || !item.phone) return;
+    const note = document.getElementById("formNote");
+    if (note) note.textContent = "Opening WhatsApp with your inquiry…";
+
+    if (supa) {
+      try {
+        const { error } = await supa.from("inquiries").insert(item);
+        if (error) console.warn("Inquiry could not be saved to database:", error.message);
+      } catch (err) {
+        console.warn("Inquiry database save failed:", err);
+      }
+    }
+
+    const message = [
+      "GEOVEX Survey & Engineering Inquiry",
+      `Name: ${item.name}`,
+      `Phone: ${item.phone}`,
+      `Service: ${item.service}`,
+      `Project details: ${item.message || "Not provided"}`
+    ].join("\n");
+    const url = "https://wa.me/8801608489646?text=" + encodeURIComponent(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+});
