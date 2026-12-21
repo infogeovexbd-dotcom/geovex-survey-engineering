@@ -22,3 +22,4 @@ DEPLOYMENT
 
 Supabase free tier has limits and inactive projects can pause. Check current plan limits before
 using this for real student records or business-critical data.
+GEOVEX Admin deployment update
