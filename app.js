@@ -1,5 +1,13 @@
 document.getElementById("year").textContent=new Date().getFullYear();
 const menu=document.getElementById("menuBtn"),nav=document.getElementById("nav");
-menu.addEventListener("click",()=>nav.classList.toggle("open"));
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
-document.getElementById("inquiryForm").addEventListener("submit",e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const text=`GEOVEX Survey & Engineering Inquiry\nName: ${v("inqName")}\nPhone: ${v("inqPhone")}\nService: ${v("inqService")}\nMessage: ${v("inqMessage")}`;window.open("https://wa.me/8801608489646?text="+encodeURIComponent(text),"_blank","noopener");});
+if(menu&&nav){menu.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));}
+const supa=(window.GEOVEX_SUPABASE_URL&&window.GEOVEX_SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(window.GEOVEX_SUPABASE_URL,window.GEOVEX_SUPABASE_ANON_KEY):null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function loadPublicContent(){if(!supa)return;
+ const [s,p,c]=await Promise.all([supa.from('services').select('title,description').order('created_at'),supa.from('projects').select('title,category,description,image_url').order('created_at'),supa.from('courses').select('title,description,fee').order('created_at')]);
+ if(!s.error&&s.data?.length){document.getElementById('servicesList').innerHTML=s.data.map((x,i)=>`<article class="service"><div class="symbol">${['⌖','◉','✣','▦','▤','⌘'][i%6]}</div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></article>`).join('');}
+ if(!p.error&&p.data?.length){document.getElementById('projectsList').innerHTML=p.data.map((x,i)=>`<div class="project p${i%3+1}" ${x.image_url?`style="background-image:linear-gradient(0deg,rgba(5,20,40,.78),rgba(5,20,40,.08)),url('${esc(x.image_url)}');background-size:cover;background-position:center"`:''}><span>${esc(x.category||'PROJECT')}</span><h3>${esc(x.title)}</h3><p>${esc(x.description||'')}</p></div>`).join('');}
+ if(!c.error&&c.data?.length){document.getElementById('coursesList').innerHTML=c.data.map((x,i)=>`<article class="course ${i===2?'featured':''}"><span class="tag">GEOVEX TRAINING</span><h3>${esc(x.title)}</h3><div class="price">৳${Number(x.fee||0).toLocaleString('en-BD')}</div><p>${esc(x.description)}</p></article>`).join('');}
+}
+loadPublicContent();
+const form=document.getElementById('inquiryForm');if(form)form.addEventListener('submit',async e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const item={name:v('inqName'),phone:v('inqPhone'),service:v('inqService'),message:v('inqMessage')};if(supa){const {error}=await supa.from('inquiries').insert(item);if(error)console.warn('Inquiry database save:',error.message);}const text=`GEOVEX Survey & Engineering Inquiry\nName: ${item.name}\nPhone: ${item.phone}\nService: ${item.service}\nMessage: ${item.message}`;window.open('https://wa.me/8801608489646?text='+encodeURIComponent(text),'_blank','noopener');});
