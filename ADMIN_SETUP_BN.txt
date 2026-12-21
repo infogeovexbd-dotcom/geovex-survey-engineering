@@ -1,0 +1,38 @@
+GEOVEX ADMIN-ONLY WEBSITE — SETUP
+=================================
+
+এই সংস্করণে Student Account নেই। শুধু Admin Login থাকবে।
+
+ফাইল:
+- index.html / styles.css / app.js: Public business website
+- admin.html / admin.js: Private admin login ও management screen
+- config.js: Supabase URL ও anon/public key
+- admin_schema.sql: Database schema ও Row Level Security
+- ADMIN_SETUP_BN.txt: এই নির্দেশিকা
+
+SETUP
+1) Supabase-এ একটি project তৈরি করুন।
+2) SQL Editor-এ admin_schema.sql সম্পূর্ণ Run করুন।
+3) Authentication > Users থেকে নিজের admin email/password user তৈরি করুন।
+4) Users তালিকা থেকে নিজের UUID কপি করুন।
+5) SQL Editor-এ চালান:
+   insert into public.profiles(id,full_name,role)
+   values('YOUR-USER-UUID','GEOVEX Admin','admin');
+6) Project Settings > API থেকে Project URL ও anon/public key কপি করুন।
+7) config.js-এ খালি quote-এর মধ্যে URL ও anon key বসান।
+8) সব ফাইল Cloudflare Worker static assets deployment-এ আবার upload/deploy করুন।
+9) Website-এর Admin Login থেকে নিজের credentials দিয়ে ঢুকুন।
+
+ADMIN DASHBOARD
+- Services add/delete
+- Projects add/delete
+- Courses add/delete
+- Customer inquiries view/delete
+
+SECURITY
+- Student registration/account feature নেই।
+- Admin access is checked against profiles.role='admin'.
+- Public visitors can read public content and submit inquiries only.
+- Never put the service_role key in config.js.
+- এই starter admin panel database-এ content CRUD করে; public homepage-এর static লেখা/কার্ড এখনো
+  স্বয়ংক্রিয়ভাবে database থেকে render হয় না। পরের ধাপে public page-কে database-driven করতে হবে।
