@@ -1,91 +1,68 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081b35">
-<meta name="description" content="GEOVEX Survey & Engineering provides digital land surveying, mapping and soil investigation coordination in Bangladesh.">
-<title>GEOVEX Survey & Engineering | Survey & Soil Testing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="config.js"></script>
-<script defer src="app.js?v=3"></script>
-</head>
-<body>
-<header class="site-header">
- <div class="container nav-wrap">
-  <a class="brand" href="#home" aria-label="GEOVEX home"><span class="brand-mark">G<span>V</span></span><span class="brand-name">GEOVEX<small>SURVEY & ENGINEERING</small></span></a>
-  <button class="menu-toggle" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav id="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#soil">Soil Testing</a><a href="#contact">Contact</a><a class="nav-admin" href="admin.html">Admin Login</a></nav>
- </div>
-</header>
-<main>
-<section class="hero" id="home">
- <div class="hero-grid container">
-  <div class="hero-copy">
-   <div class="eyebrow"><span></span> PRECISION • FIELD EXPERTISE • TRUST</div>
-   <h1>Accurate data.<br><em>Stronger decisions.</em></h1>
-   <p>Professional digital surveying, land mapping and soil investigation support for development and construction projects across Bangladesh.</p>
-   <div class="hero-actions"><a class="btn btn-primary" href="#contact">Request a Consultation <span>↗</span></a><a class="btn btn-ghost" href="#services">Explore Services</a></div>
-   <div class="hero-proof"><span>✓ Digital deliverables</span><span>✓ Field-focused approach</span></div>
+<!-- GEOVEX Survey & Engineering: Updated Contact Section -->
+<section class="contact-section section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <div class="eyebrow dark">START A CONVERSATION</div>
+      <h2>Tell us about<br><em>your project.</em></h2>
+      <p>Share your location, project type and requirements. Our team will get back to you.</p>
+
+      <div class="contact-detail">
+        <span class="detail-icon">☎</span>
+        <div>
+          <small>PHONE / WHATSAPP</small>
+          <a href="https://wa.me/8801608489646" target="_blank" rel="noopener">+880 1608-489646</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="detail-icon">✉</span>
+        <div>
+          <small>OFFICIAL EMAIL</small>
+          <a href="mailto:info.geovexbd@gmail.com">info.geovexbd@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="detail-icon">⌖</span>
+        <div>
+          <small>OFFICE ADDRESS</small>
+          <b>Shaktala, RAB Office Road, Adarsha Sadar, Cumilla 3500, Bangladesh</b>
+        </div>
+      </div>
+    </div>
+
+    <form id="inquiryForm" class="inquiry-form">
+      <div class="form-title">
+        <b>Project inquiry</b>
+        <span>We usually respond via WhatsApp.</span>
+      </div>
+
+      <label>Your name
+        <input id="inqName" name="name" required maxlength="100" placeholder="Enter your name">
+      </label>
+
+      <label>Phone number
+        <input id="inqPhone" name="phone" required type="tel" maxlength="25" placeholder="01XXXXXXXXX">
+      </label>
+
+      <label>Service required
+        <select id="inqService" name="service">
+          <option>Digital Topographic Survey</option>
+          <option>Land & Boundary Survey</option>
+          <option>RTK GNSS & GPS Survey</option>
+          <option>Drone Survey & Mapping</option>
+          <option>Construction Survey</option>
+          <option>Soil Investigation & Testing</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>Project details
+        <textarea id="inqMessage" name="message" rows="4" maxlength="1200" placeholder="Project location, land area and your requirements"></textarea>
+      </label>
+
+      <button class="btn btn-primary form-submit" type="submit">Send inquiry on WhatsApp <span>↗</span></button>
+      <p class="form-note" id="formNote">Your details will be used only to respond to this inquiry.</p>
+    </form>
   </div>
-  <div class="hero-visual" aria-label="Surveying field graphic">
-   <div class="visual-top"><span>GEOVEX / FIELD INTELLIGENCE</span><span class="live-dot"></span></div>
-   <div class="survey-grid"><div class="contour contour-a"></div><div class="contour contour-b"></div><div class="contour contour-c"></div><div class="survey-pin">⌖</div><div class="axis axis-x"></div><div class="axis axis-y"></div></div>
-   <div class="visual-bottom"><div><small>OUR FOCUS</small><b>Survey to solution</b></div><span>CUMILLA, BANGLADESH</span></div>
-  </div>
- </div>
- <div class="hero-ribbon"><div class="container ribbon-inner"><span>LAND & TOPOGRAPHIC SURVEY</span><i>✳</i><span>GNSS & DRONE MAPPING</span><i>✳</i><span>SOIL INVESTIGATION</span><i>✳</i><span>CONSTRUCTION SETTING OUT</span></div></div>
 </section>
-<section class="intro section" id="about"><div class="container intro-grid">
- <div><div class="eyebrow dark">ABOUT GEOVEX</div><h2>Measured with care.<br><em>Delivered with clarity.</em></h2></div>
- <div class="intro-text"><p>GEOVEX Survey & Engineering supports landowners, consultants, contractors and project teams with dependable field measurements, mapping and geotechnical investigation coordination.</p><p>We focus on careful data collection, coordinate verification and clear technical outputs to help clients plan with confidence.</p><a class="inline-link" href="#contact">Discuss your project <span>→</span></a></div>
-</div></section>
-<section class="section services-section" id="services"><div class="container">
- <div class="section-heading"><div><div class="eyebrow dark">WHAT WE DO</div><h2>Surveying & mapping<br><em>services</em></h2></div><p>From site reconnaissance to mapped outputs, get the field information your project needs.</p></div>
- <div class="service-grid" id="servicesList">
-  <article class="service-card"><span class="service-icon">⌖</span><h3>Digital Topographic Survey</h3><p>Detailed site data, spot levels, contours and topographic plan preparation.</p></article>
-  <article class="service-card"><span class="service-icon">◎</span><h3>RTK GNSS & GPS Survey</h3><p>Control points, coordinate collection, verification and positioning.</p></article>
-  <article class="service-card"><span class="service-icon">▧</span><h3>Drone Survey & Mapping</h3><p>Aerial data collection, orthomosaic and terrain model preparation.</p></article>
-  <article class="service-card"><span class="service-icon">⌗</span><h3>Construction Survey</h3><p>Building layout, gridline setting out, pile positioning and level transfer.</p></article>
-  <article class="service-card"><span class="service-icon">▤</span><h3>Land & Mouza Mapping</h3><p>Boundary survey, land plans, record map comparison and subdivision support.</p></article>
-  <article class="service-card"><span class="service-icon">⌘</span><h3>CAD, GIS & Earthwork</h3><p>AutoCAD drawings, GIS mapping, UTM checks and volume calculations.</p></article>
- </div>
-</div></section>
-<section class="soil-section section" id="soil"><div class="container soil-grid">
- <div class="soil-copy"><div class="eyebrow">GEOTECHNICAL SUPPORT</div><h2>Understand the ground<br><em>before you build.</em></h2><p>Soil investigation and testing support to help project teams understand subsurface conditions and make informed foundation decisions.</p><a class="btn btn-light" href="#contact">Enquire about soil testing <span>↗</span></a><small class="scope-note">Testing and laboratory work are arranged with qualified providers where required. Scope and availability are confirmed per project.</small></div>
- <div class="soil-list">
-  <div><b>01</b><span><strong>Soil Investigation</strong><small>Site investigation planning and field coordination</small></span></div>
-  <div><b>02</b><span><strong>Borehole Drilling & SPT</strong><small>Borehole records and Standard Penetration Test</small></span></div>
-  <div><b>03</b><span><strong>Soil Sampling & Lab Testing</strong><small>Sample collection and laboratory test coordination</small></span></div>
-  <div><b>04</b><span><strong>Geotechnical Reporting</strong><small>Soil profile, bearing capacity assessment and recommendations</small></span></div>
- </div>
-</div></section>
-<section class="section projects-section" id="projects"><div class="container">
- <div class="section-heading"><div><div class="eyebrow dark">SELECTED EXPERIENCE</div><h2>Project work<br><em>in the field</em></h2></div><p>Explore selected project updates and verified work details from GEOVEX.</p></div>
- <div class="project-grid" id="projectsList">
-  <article class="project-card project-one"><span>TOPOGRAPHIC SURVEY</span><h3>Site mapping & contour data</h3></article>
-  <article class="project-card project-two"><span>LAND MAPPING</span><h3>Land plan & record analysis</h3></article>
-  <article class="project-card project-three"><span>CONSTRUCTION SURVEY</span><h3>Layout & setting out</h3></article>
- </div>
-</div></section>
-<section class="contact-section section" id="contact"><div class="container contact-grid">
- <div class="contact-copy"><div class="eyebrow dark">START A CONVERSATION</div><h2>Tell us about<br><em>your project.</em></h2><p>Share your location, project type and requirements. Our team will get back to you.</p>
-  <div class="contact-detail"><span class="detail-icon">☎</span><div><small>PHONE / WHATSAPP</small><a href="https://wa.me/8801608489646" target="_blank" rel="noopener">+880 1608-489646</a></div></div>
-  <div class="contact-detail"><span class="detail-icon">⌖</span><div><small>OFFICE ADDRESS</small><b>Shaktala, RAB Office Road, Adarsha Sadar, Cumilla 3500, Bangladesh</b></div></div>
- </div>
- <form id="inquiryForm" class="inquiry-form">
-  <div class="form-title"><b>Project inquiry</b><span>We usually respond via WhatsApp.</span></div>
-  <label>Your name<input id="inqName" name="name" required maxlength="100" placeholder="Enter your name"></label>
-  <label>Phone number<input id="inqPhone" name="phone" required type="tel" maxlength="25" placeholder="01XXXXXXXXX"></label>
-  <label>Service required<select id="inqService" name="service"><option>Digital Topographic Survey</option><option>Land & Boundary Survey</option><option>RTK GNSS & GPS Survey</option><option>Drone Survey & Mapping</option><option>Construction Survey</option><option>Soil Investigation & Testing</option><option>Other</option></select></label>
-  <label>Project details<textarea id="inqMessage" name="message" rows="4" maxlength="1200" placeholder="Project location, land area and your requirements"></textarea></label>
-  <button class="btn btn-primary form-submit" type="submit">Send inquiry on WhatsApp <span>↗</span></button>
-  <p class="form-note" id="formNote">Your details will be used only to respond to this inquiry.</p>
- </form>
-</div></section>
-</main>
-<footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="#home"><span class="brand-mark">G<span>V</span></span><span class="brand-name">GEOVEX<small>SURVEY & ENGINEERING</small></span></a><p>Accurate Survey. Reliable Solutions.</p><a href="https://wa.me/8801608489646" target="_blank" rel="noopener">WhatsApp GEOVEX ↗</a></div><div class="container footer-bottom"><span>© <span id="year"></span> GEOVEX Survey & Engineering. All rights reserved.</span><span>Cumilla, Bangladesh</span></div></footer>
-</body></html>
