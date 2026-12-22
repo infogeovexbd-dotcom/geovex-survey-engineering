@@ -1,0 +1,22 @@
+GEOVEX PHASE 1 — ADMIN CRUD REVIEW PACKAGE
+
+Included:
+- Public website files
+- Admin login using Supabase Auth
+- Admin role check using profiles.role = 'admin'
+- Services: create, list, edit, delete
+- Projects: create, list, edit, delete
+- Courses: create, list, edit, delete
+- Inquiries: list latest 200, delete
+- Basic output escaping and HTTPS-only project image URL validation
+
+Important limitations:
+1. This package has not been deployed or tested against the live Supabase project.
+2. CRUD depends on the existing tables and correct Row Level Security policies.
+3. The admin page expects profiles.id = auth user UUID and profiles.role = 'admin'.
+4. Public inquiry insert should be protected with anti-spam controls/rate limiting before production.
+5. No Student Portal is included. Training management remains future scope.
+6. No employee, payroll, finance, CRM pipeline, project workflow, audit log, or advanced role/department modules are included yet.
+7. Never place Supabase service_role keys in browser files.
+8. Before publishing, test admin login, role denial, all CRUD actions, mobile layout, and RLS using a separate test account.
+9. Restrict Cloudflare assets to the public deployment files; do not publish SQL, notes, .git or private repository files.

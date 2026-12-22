@@ -1,8 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEOVEX Admin</title><link rel="stylesheet" href="styles.css"><style>
-body{background:#f3f7fc}.adminWrap{width:min(1000px,92%);margin:35px auto}.adminHead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.adminCard{background:white;border:1px solid #dce6f1;border-radius:12px;padding:22px;margin:18px 0}.adminCard h2,.adminCard h3{color:#0b2345;margin-top:0}.adminForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminForm label{margin:0}.adminForm .wide{grid-column:1/-1}.adminBtn{background:#1769c2;color:white;border:0;padding:11px 15px;border-radius:6px;font-weight:bold}.secondary{background:#e8f1fb;color:#123}.danger{background:#b42318;color:white}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{padding:10px 13px;border:1px solid #dce6f1;background:#fff;border-radius:7px}.tabs button.active{background:#0b2345;color:#fff}.item{border:1px solid #e0e8f1;padding:12px;border-radius:8px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.item small{display:block;color:#64748b}.hidden{display:none!important}.status{font-size:13px;color:#1769c2;min-height:22px}.adminTable{width:100%;border-collapse:collapse}.adminTable td,.adminTable th{padding:9px;border-bottom:1px solid #e5edf5;text-align:left;font-size:13px}.adminTableWrap{overflow:auto}@media(max-width:600px){.adminForm{grid-template-columns:1fr}.adminForm .wide{grid-column:auto}.item{align-items:flex-start;flex-direction:column}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="config.js"></script><script defer src="admin.js?v=2"></script></head><body>
-<header class="top"><div class="container nav"><a class="logo" href="index.html">G<span>V</span><small>GEOVEX SURVEY & ENGINEERING</small></a><a href="index.html">← Public Website</a></div></header>
-<main class="adminWrap"><div class="adminHead"><div><span class="kicker blue">PRIVATE AREA</span><h2>GEOVEX Admin Dashboard</h2><p>Manage website content and customer inquiries.</p></div><button id="logout" class="adminBtn danger hidden">Sign out</button></div>
-<section id="loginBox" class="adminCard"><h3>Administrator Login</h3><p>Only authorized GEOVEX administrators can sign in.</p><form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="adminBtn" type="submit">Sign in</button></form><p id="loginStatus" class="status">Admin authentication requires Supabase configuration.</p></section>
-<section id="dashboard" class="hidden"><div class="adminCard"><h3>Website Management</h3><p>Use the sections below to add, edit or remove content. Changes are stored in your Supabase database.</p><div class="tabs"><button data-tab="services" class="active">Services</button><button data-tab="projects">Projects</button><button data-tab="courses">Courses</button><button data-tab="inquiries">Inquiries</button></div><div id="panel"></div><p id="panelStatus" class="status"></p></div></section></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEOVEX | Admin Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-wrap{max-width:1120px;margin:36px auto;padding:0 20px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid #dce5eb;border-radius:8px;padding:22px;margin:18px 0}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-form label{font-size:13px;font-weight:700}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:11px;border:1px solid #ccd8e0;border-radius:4px;margin-top:5px;font:inherit}.wide{grid-column:1/-1}
+.admin-btn{border:0;border-radius:4px;padding:10px 14px;background:#0b3152;color:#fff;font-weight:700;cursor:pointer;margin:3px}.admin-btn.alt{background:#e7eff5;color:#102e50}.admin-btn.danger{background:#a92b2b}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.admin-tabs button{border:1px solid #cbd8e2;background:white;padding:10px 14px;border-radius:4px;cursor:pointer}.admin-tabs button.active{background:#081b35;color:#fff}
+.record{border:1px solid #e1e8ed;border-radius:6px;padding:13px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.record p{margin:4px 0;color:#687b8e;font-size:13px}.record-actions{white-space:nowrap}.status{min-height:22px;color:#176b86;font-size:13px}.muted{color:#687b8e;font-size:13px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e3eaf0;font-size:13px;vertical-align:top}
+[hidden]{display:none!important}
+@media(max-width:650px){.admin-form{grid-template-columns:1fr}.wide{grid-column:auto}.record{align-items:flex-start;flex-direction:column}.record-actions{white-space:normal}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="config.js"></script><script defer src="admin.js"></script>
+</head>
+<body>
+<header><a class="logo" href="index.html">GEOVEX <small>ADMINISTRATION</small></a><a href="index.html">← Public Website</a></header>
+<main class="admin-wrap">
+<div class="admin-top"><div><p class="eyebrow">PRIVATE AREA</p><h2>Admin Dashboard</h2><p class="muted">Manage public website content and customer inquiries.</p></div><button id="logoutBtn" class="admin-btn danger" hidden>Sign out</button></div>
+<section id="loginPanel" class="panel"><h3>Administrator Login</h3><form id="loginForm"><label>Email<input id="loginEmail" type="email" required autocomplete="username"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="admin-btn" type="submit">Sign in</button></form><p id="loginStatus" class="status" aria-live="polite"></p></section>
+<section id="dashboard" class="panel" hidden>
+<div><b id="adminIdentity">Signed in</b><p class="muted">Only accounts with the authorized admin role can manage records.</p></div>
+<div class="admin-tabs" role="tablist" aria-label="Admin sections">
+<button type="button" data-tab="services" class="active">Services</button><button type="button" data-tab="projects">Projects</button><button type="button" data-tab="courses">Courses</button><button type="button" data-tab="inquiries">Inquiries</button>
+</div>
+<div id="editor"></div><p id="panelStatus" class="status" aria-live="polite"></p>
+</section>
+</main>
+</body></html>
