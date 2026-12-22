@@ -1,193 +1,57 @@
 (() => {
 "use strict";
-let db = null;
-let activeTab = "services";
-let editingId = null;
-const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[ch]));
-const configs = {
-  services: {
-    title:"Services", table:"services",
-    fields:[
-      {key:"title",label:"Service title",type:"text",required:true},
-      {key:"description",label:"Description",type:"textarea",wide:true}
-    ]
-  },
-  projects: {
-    title:"Projects", table:"projects",
-    fields:[
-      {key:"title",label:"Project title",type:"text",required:true},
-      {key:"category",label:"Category",type:"text"},
-      {key:"description",label:"Description",type:"textarea",wide:true},
-      {key:"image_url",label:"Image URL (HTTPS only)",type:"url",wide:true}
-    ]
-  },
-  courses: {
-    title:"Courses", table:"courses",
-    fields:[
-      {key:"title",label:"Course title",type:"text",required:true},
-      {key:"description",label:"Description",type:"textarea",wide:true},
-      {key:"fee",label:"Course fee (BDT)",type:"number",required:true}
-    ]
-  }
+let db=null,activeTab="services",editingId=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const config={
+ services:{title:"Services",table:"services",fields:[{key:"title",label:"Service title",type:"text",required:true},{key:"description",label:"Description",type:"textarea",wide:true}]},
+ projects:{title:"Projects",table:"projects",fields:[{key:"title",label:"Project title",type:"text",required:true},{key:"category",label:"Category",type:"text"},{key:"description",label:"Description",type:"textarea",wide:true},{key:"image_url",label:"Image URL (HTTPS)",type:"url",wide:true}]},
+ courses:{title:"Courses",table:"courses",fields:[{key:"title",label:"Course title",type:"text",required:true},{key:"description",label:"Description",type:"textarea",wide:true},{key:"fee",label:"Course fee (BDT)",type:"number",required:true}]}
 };
-
-function setStatus(message, login=false) {
-  (login ? $("loginStatus") : $("panelStatus")).textContent = message || "";
+const status=(msg,login=false)=>{($(login?"loginStatus":"panelStatus")).textContent=msg||"";};
+function safeHttps(v){try{return new URL(v).protocol==="https:";}catch{return false;}}
+async function isAdmin(){
+ const {data:{user},error:userErr}=await db.auth.getUser();if(userErr||!user)return false;
+ const {data,error}=await db.from("profiles").select("role").eq("id",user.id).single();
+ if(error||data?.role!=="admin"){await db.auth.signOut();status("Access denied: this account is not an authorized administrator.",true);return false;}
+ $("adminIdentity").textContent="Signed in: "+(user.email||"Admin");$("loginPanel").hidden=true;$("dashboard").hidden=false;$("logoutBtn").hidden=false;return true;
 }
-function safeImageUrl(value) {
-  if (!value) return "";
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : "";
-  } catch { return ""; }
+function setTab(tab){activeTab=tab;editingId=null;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));loadTab();}
+async function start(){
+ if(!window.supabase||!window.GEOVEX_SUPABASE_URL||!window.GEOVEX_SUPABASE_ANON_KEY){status("Supabase configuration missing. Check config.js.",true);return;}
+ db=window.supabase.createClient(window.GEOVEX_SUPABASE_URL,window.GEOVEX_SUPABASE_ANON_KEY);
+ $("loginForm").addEventListener("submit",async e=>{e.preventDefault();status("Signing in…",true);const {error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error){status(error.message,true);return;}if(await isAdmin())setTab("services");});
+ $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.reload();});
+ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+ const {data}=await db.auth.getSession();if(data.session&&await isAdmin())setTab("services");
 }
-function setTab(tab) {
-  activeTab = tab;
-  editingId = null;
-  document.querySelectorAll("[data-tab]").forEach(button =>
-    button.classList.toggle("active", button.dataset.tab === tab)
-  );
-  loadTab();
+function formFields(c,row){return c.fields.map(f=>{const val=row?.[f.key]??"",cls=f.wide?"wide":"";if(f.type==="textarea")return `<label class="${cls}">${esc(f.label)}<textarea name="${f.key}" rows="3">${esc(val)}</textarea></label>`;return `<label class="${cls}">${esc(f.label)}<input name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.type==="number"?'min="0" step="0.01"':""}></label>`;}).join("");}
+async function loadTab(){
+ status("Loading…");const host=$("editor");
+ if(activeTab==="inquiries"){await loadInquiries(host);return;}
+ const c=config[activeTab],{data,error}=await db.from(c.table).select("*").order("created_at",{ascending:false});
+ if(error){status("Load failed: "+error.message);return;}
+ const rows=data||[],row=rows.find(x=>String(x.id)===String(editingId));
+ host.innerHTML=`<h3>Manage ${esc(c.title)}</h3><form id="recordForm" class="admin-form">${formFields(c,row)}<div class="wide"><button class="admin-btn" type="submit">${row?"Update":"Add"} ${esc(c.title.slice(0,-1))}</button>${row?'<button class="admin-btn alt" type="button" id="cancelEdit">Cancel</button>':""}</div></form><hr><h3>Existing ${esc(c.title)}</h3>${rows.map(x=>`<article class="record"><div><b>${esc(x.title)}</b><p>${esc(x.category||"")}${x.fee!==undefined?" · ৳"+esc(x.fee):""}</p><p>${esc(x.description||"")}</p></div><div><button class="admin-btn alt" data-edit="${esc(x.id)}" type="button">Edit</button><button class="admin-btn danger" data-delete="${esc(x.id)}" type="button">Delete</button></div></article>`).join("")||'<p class="muted">No records yet.</p>'}`;
+ $("recordForm").addEventListener("submit",saveRecord);$("cancelEdit")?.addEventListener("click",()=>{editingId=null;loadTab();});
+ host.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{editingId=b.dataset.edit;loadTab();}));
+ host.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteRow(c.table,b.dataset.delete)));
+ status(rows.length+" record(s) loaded.");
 }
-async function requireAdmin() {
-  const { data: { user }, error: userError } = await db.auth.getUser();
-  if (userError || !user) return false;
-  const { data: profile, error } = await db.from("profiles")
-    .select("role").eq("id", user.id).single();
-  if (error || profile?.role !== "admin") {
-    await db.auth.signOut();
-    $("loginStatus").textContent = "Access denied. This account is not an authorized GEOVEX administrator.";
-    return false;
-  }
-  $("adminIdentity").textContent = "Signed in: " + (user.email || "Admin");
-  $("loginPanel").hidden = true;
-  $("dashboard").hidden = false;
-  $("logoutBtn").hidden = false;
-  return true;
+async function saveRecord(e){
+ e.preventDefault();const c=config[activeTab],fd=new FormData(e.currentTarget),values={};
+ for(const f of c.fields){let v=String(fd.get(f.key)||"").trim();if(f.required&&!v){status(f.label+" is required.");return;}
+ if(f.key==="fee"){const n=Number(v);if(!Number.isFinite(n)||n<0){status("Enter a valid course fee.");return;}values[f.key]=n;}
+ else if(f.key==="image_url"){if(v&&!safeHttps(v)){status("Image URL must start with HTTPS.");return;}values[f.key]=v||null;}
+ else values[f.key]=v||null;}
+ status("Saving…");const result=editingId?await db.from(c.table).update(values).eq("id",editingId):await db.from(c.table).insert(values);
+ if(result.error){status("Save failed: "+result.error.message);return;}editingId=null;status("Saved.");await loadTab();
 }
-async function start() {
-  if (!window.supabase || !window.GEOVEX_SUPABASE_URL || !window.GEOVEX_SUPABASE_ANON_KEY) {
-    $("loginStatus").textContent = "Supabase configuration is missing. Check config.js.";
-    return;
-  }
-  db = window.supabase.createClient(window.GEOVEX_SUPABASE_URL, window.GEOVEX_SUPABASE_ANON_KEY);
-  $("loginForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    setStatus("Signing in…", true);
-    const { error } = await db.auth.signInWithPassword({
-      email: $("loginEmail").value.trim(),
-      password: $("loginPassword").value
-    });
-    if (error) { setStatus(error.message, true); return; }
-    if (await requireAdmin()) setTab("services");
-  });
-  $("logoutBtn").addEventListener("click", async () => {
-    await db.auth.signOut();
-    location.reload();
-  });
-  document.querySelectorAll("[data-tab]").forEach(button =>
-    button.addEventListener("click", () => setTab(button.dataset.tab))
-  );
-  const { data } = await db.auth.getSession();
-  if (data.session && await requireAdmin()) setTab("services");
+async function deleteRow(table,id){if(!confirm("Delete this record? This cannot be undone."))return;const {error}=await db.from(table).delete().eq("id",id);if(error){status("Delete failed: "+error.message);return;}status("Deleted.");await loadTab();}
+async function loadInquiries(host){
+ const {data,error}=await db.from("inquiries").select("*").order("created_at",{ascending:false}).limit(200);if(error){status("Could not load inquiries: "+error.message);return;}
+ const rows=data||[];host.innerHTML=`<h3>Customer inquiries</h3><p class="muted">Latest ${rows.length} inquiry record(s).</p><div class="table-wrap"><table><thead><tr><th>Name / Phone</th><th>Service</th><th>Message</th><th>Received</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.name)}</b><br>${esc(r.phone)}</td><td>${esc(r.service||"General")}</td><td>${esc(r.message||"")}</td><td>${r.created_at?esc(new Date(r.created_at).toLocaleString()):""}</td><td><button class="admin-btn danger" data-inquiry-delete="${esc(r.id)}" type="button">Delete</button></td></tr>`).join("")||'<tr><td colspan="5">No inquiries yet.</td></tr>'}</tbody></table></div>`;
+ host.querySelectorAll("[data-inquiry-delete]").forEach(b=>b.addEventListener("click",()=>deleteRow("inquiries",b.dataset.inquiryDelete)));status("Inquiry list loaded.");
 }
-function formMarkup(config, record) {
-  return config.fields.map(field => {
-    const value = record?.[field.key] ?? "";
-    const cls = field.wide ? "wide" : "";
-    if (field.type === "textarea") {
-      return `<label class="${cls}">${esc(field.label)}<textarea name="${field.key}" rows="3">${esc(value)}</textarea></label>`;
-    }
-    return `<label class="${cls}">${esc(field.label)}<input name="${field.key}" type="${field.type}" value="${esc(value)}" ${field.required ? "required" : ""} ${field.type === "number" ? 'min="0" step="0.01"' : ""}></label>`;
-  }).join("");
-}
-async function loadTab() {
-  if (!db) return;
-  setStatus("Loading records…");
-  const host = $("editor");
-  if (activeTab === "inquiries") return loadInquiries(host);
-  const config = configs[activeTab];
-  const { data, error } = await db.from(config.table).select("*").order("created_at", {ascending:false});
-  if (error) { setStatus("Could not load records: " + error.message); return; }
-  const rows = data || [];
-  const record = rows.find(row => String(row.id) === String(editingId));
-  host.innerHTML = `
-    <h3>Manage ${esc(config.title)}</h3>
-    <form id="recordForm" class="admin-form">
-      ${formMarkup(config, record)}
-      <div class="wide"><button class="admin-btn" type="submit">${record ? "Update" : "Add"} ${esc(config.title.slice(0,-1))}</button>
-      ${record ? '<button class="admin-btn alt" type="button" id="cancelEdit">Cancel</button>' : ""}</div>
-    </form>
-    <hr><h3>Existing ${esc(config.title)}</h3>
-    <div id="recordList">${rows.map(row => `
-      <article class="record"><div><b>${esc(row.title)}</b>
-        <p>${esc(row.category || "")}${row.fee !== undefined ? " · ৳" + esc(row.fee) : ""}</p>
-        <p>${esc(row.description || "")}</p></div>
-      <div class="record-actions"><button class="admin-btn alt" type="button" data-edit="${esc(row.id)}">Edit</button>
-      <button class="admin-btn danger" type="button" data-delete="${esc(row.id)}">Delete</button></div></article>`).join("") || '<p class="muted">No records yet.</p>'}</div>`;
-  $("recordForm").addEventListener("submit", saveRecord);
-  const cancel = $("cancelEdit");
-  if (cancel) cancel.addEventListener("click", () => { editingId = null; loadTab(); });
-  host.querySelectorAll("[data-edit]").forEach(button =>
-    button.addEventListener("click", () => { editingId = button.dataset.edit; loadTab(); })
-  );
-  host.querySelectorAll("[data-delete]").forEach(button =>
-    button.addEventListener("click", () => deleteRecord(config.table, button.dataset.delete))
-  );
-  setStatus(`${rows.length} record(s) loaded.`);
-}
-async function saveRecord(event) {
-  event.preventDefault();
-  const config = configs[activeTab];
-  const formData = new FormData(event.currentTarget);
-  const values = {};
-  for (const field of config.fields) {
-    let value = String(formData.get(field.key) ?? "").trim();
-    if (field.required && !value) { setStatus(`${field.label} is required.`); return; }
-    if (field.key === "fee") {
-      const number = Number(value);
-      if (!Number.isFinite(number) || number < 0) { setStatus("Enter a valid non-negative course fee."); return; }
-      values[field.key] = number;
-    } else if (field.key === "image_url") {
-      if (value && !safeImageUrl(value)) { setStatus("Project image URL must use HTTPS."); return; }
-      values[field.key] = value || null;
-    } else {
-      values[field.key] = value;
-    }
-  }
-  setStatus("Saving…");
-  const result = editingId
-    ? await db.from(config.table).update(values).eq("id", editingId)
-    : await db.from(config.table).insert(values);
-  if (result.error) { setStatus("Save failed: " + result.error.message); return; }
-  editingId = null;
-  setStatus("Saved successfully.");
-  await loadTab();
-}
-async function deleteRecord(table, id) {
-  if (!confirm("Delete this record? This cannot be undone.")) return;
-  setStatus("Deleting…");
-  const { error } = await db.from(table).delete().eq("id", id);
-  if (error) { setStatus("Delete failed: " + error.message); return; }
-  editingId = null;
-  setStatus("Record deleted.");
-  await loadTab();
-}
-async function loadInquiries(host) {
-  const { data, error } = await db.from("inquiries").select("*").order("created_at", {ascending:false}).limit(200);
-  if (error) { setStatus("Could not load inquiries: " + error.message); return; }
-  const rows = data || [];
-  host.innerHTML = `<h3>Customer inquiries</h3><p class="muted">Latest ${rows.length} inquiry record(s).</p>
-  <div class="table-wrap"><table><thead><tr><th>Name / Phone</th><th>Service</th><th>Message</th><th>Received</th><th>Action</th></tr></thead><tbody>
-  ${rows.map(row => `<tr><td><b>${esc(row.name)}</b><br>${esc(row.phone)}</td><td>${esc(row.service || "General")}</td><td>${esc(row.message || "")}</td><td>${row.created_at ? esc(new Date(row.created_at).toLocaleString()) : ""}</td><td><button class="admin-btn danger" type="button" data-delete-inquiry="${esc(row.id)}">Delete</button></td></tr>`).join("") || '<tr><td colspan="5">No inquiries yet.</td></tr>'}
-  </tbody></table></div>`;
-  host.querySelectorAll("[data-delete-inquiry]").forEach(button =>
-    button.addEventListener("click", () => deleteRecord("inquiries", button.dataset.deleteInquiry))
-  );
-  setStatus("Inquiry list loaded.");
-}
-window.addEventListener("DOMContentLoaded", start);
+document.addEventListener("DOMContentLoaded",start);
 })();
