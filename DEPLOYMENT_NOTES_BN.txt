@@ -1,0 +1,19 @@
+GEOVEX PHASE 1 — REVIEW PACKAGE
+
+Scope:
+- Public website: Home, About, Services, Project preview, Contact/Inquiry.
+- Admin: Supabase email/password sign-in shell.
+- Student Portal is excluded.
+- Training Management is not implemented in this package.
+
+Before production:
+1. Verify office address and all public claims.
+2. Verify Supabase tables and Row Level Security (RLS) policies.
+3. Create the admin Auth user and explicitly grant the admin role to the correct user UUID.
+4. Test inquiry insert and admin sign-in using a non-production test environment.
+5. Add server-side spam protection/rate limiting to public inquiry submissions.
+6. Restrict Cloudflare deployment assets to public website files only. Do not publish .git, SQL files, notes, or private files.
+7. Do not put a Supabase service_role key in browser JavaScript.
+8. Do not deploy this review package as a production Admin Panel: content CRUD, audit logging, advanced permissions and security tests are not included.
+
+The browser Supabase publishable key is intended for public use only when RLS is correctly configured. This package has not been deployed or security-audited.

@@ -1,34 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b2345">
-<title>GEOVEX Survey & Engineering</title>
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="config.js"></script>
-<script defer src="app.js?v=2"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GEOVEX Survey & Engineering | Digital Survey & Mapping in Bangladesh</title>
+  <meta name="description" content="GEOVEX Survey & Engineering provides digital topographic, RTK GNSS, drone mapping, construction survey, land mapping and CAD/GIS services in Bangladesh.">
+  <meta name="theme-color" content="#081b35">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script><script defer src="app.js"></script>
 </head>
 <body>
-<header class="top"><div class="container nav"><a class="logo" href="#home">G<span>V</span><small>GEOVEX SURVEY & ENGINEERING</small></a><button class="menu" id="menuBtn">☰</button><nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#training">Training</a><a href="#contact">Contact</a><a class="navbtn" href="admin.html">Admin Login</a></nav></div></header>
+<header class="site-header">
+  <a class="brand" href="#home">GEOVEX <span>SURVEY & ENGINEERING</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav id="mainNav"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#training">Training</a><a href="#contact">Contact</a></nav>
+</header>
 <main>
-<section class="hero" id="home"><div class="container heroGrid"><div><span class="kicker">PRECISION • TECHNOLOGY • TRUST</span><h1>Digital Survey &<br><em>Engineering Solutions</em></h1><p>Accurate land data, modern surveying technology and practical professional training for projects across Bangladesh.</p><div class="actions"><a class="btn primary" href="#contact">Request a Survey</a><a class="btn outline" href="#services">Explore Services</a></div><div class="trust"><span>✓ Professional field team</span><span>✓ Digital deliverables</span></div></div><div class="heroPanel"><div class="cross">⌖</div><span class="panelTag">GEOVEX / FIELD TO FINAL REPORT</span><div class="big">Survey<br>with<br>Confidence.</div><div class="panelFoot">CUMILLA, BANGLADESH <b>●</b></div></div></div></section>
-<section class="stats"><div class="container statsGrid"><div><b>Digital</b><span>Survey Solutions</span></div><div><b>Modern</b><span>Survey Technology</span></div><div><b>Practical</b><span>Professional Training</span></div><div><b>Reliable</b><span>Project Support</span></div></div></section>
-<section class="section" id="about"><div class="container split"><div><span class="kicker blue">ABOUT GEOVEX</span><h2>Reliable Survey Data.<br><em>Better Decisions.</em></h2></div><div><p>GEOVEX Survey & Engineering provides digital surveying, mapping and engineering support for landowners, consultants, contractors and development projects.</p><p>Our focus is accurate measurement, careful verification and clear deliverables—from field data collection to final drawings and reports.</p><a class="textlink" href="#contact">Talk to our team →</a></div></div></section>
-<section class="section pale" id="services"><div class="container"><div class="sectionTitle"><span class="kicker blue">WHAT WE DO</span><h2>Our Services</h2><p>Integrated surveying and engineering support for every stage of your project.</p></div><div class="cards" id="servicesList">
-<article class="service"><div class="symbol">⌖</div><h3>Digital Topographic Survey</h3><p>Site data collection, contour mapping, levels and detailed topographic plans.</p></article>
-<article class="service"><div class="symbol">◉</div><h3>RTK GNSS & GPS Survey</h3><p>Coordinate establishment, control points and precise positioning.</p></article>
-<article class="service"><div class="symbol">✣</div><h3>Drone Survey & Mapping</h3><p>Aerial imagery, orthomosaic, DSM, DTM and 3D terrain models.</p></article>
-<article class="service"><div class="symbol">▦</div><h3>Construction Survey</h3><p>Building layout, gridline setting out, level transfer and site verification.</p></article>
-<article class="service"><div class="symbol">▤</div><h3>Land & Mouza Mapping</h3><p>Land plan preparation, record map comparison and subdivision support.</p></article>
-<article class="service"><div class="symbol">⌘</div><h3>CAD & GIS Solutions</h3><p>AutoCAD drawings, GIS mapping, coordinate processing and volume calculation.</p></article>
-</div></div></section>
-<section class="section" id="projects"><div class="container"><div class="sectionTitle"><span class="kicker blue">OUR WORK</span><h2>Project Portfolio</h2><p>Selected work categories. Add verified project photographs and details when ready.</p></div><div class="projectGrid" id="projectsList"><div class="project p1"><span>TOPOGRAPHIC SURVEY</span><h3>Site Mapping & Contour Data</h3></div><div class="project p2"><span>LAND MAPPING</span><h3>Land Plan & Record Analysis</h3></div><div class="project p3"><span>CONSTRUCTION</span><h3>Building Layout & Setting Out</h3></div></div></div></section>
-<section class="section pale" id="training"><div class="container"><div class="sectionTitle"><span class="kicker blue">GEOVEX TRAINING CENTER</span><h2>Learn. Practice. Grow.</h2><p>Practical courses for aspiring survey professionals.</p></div><div class="cards courses" id="coursesList">
-<article class="course"><span class="tag">FOUNDATION</span><h3>Analog Survey Course</h3><div class="price">৳3,000</div><p>Survey fundamentals and practical field training.</p></article>
-<article class="course"><span class="tag">SOFTWARE</span><h3>AutoCAD Course</h3><div class="price">৳3,000</div><p>Survey drafting, CAD tools and plan preparation.</p></article>
-<article class="course featured"><span class="tag">PROFESSIONAL</span><h3>Complete Survey Package</h3><div class="price">৳10,000</div><p>Total Station, Level Machine, AutoCAD and field workflows.</p></article>
-</div></div></section>
-<section class="section" id="contact"><div class="container contactGrid"><div><span class="kicker blue">GET IN TOUCH</span><h2>Have a project<br><em>in mind?</em></h2><p>Contact GEOVEX for survey services, training and project inquiries.</p><div class="contactLine"><b>Phone / WhatsApp</b><a href="https://wa.me/8801608489646" target="_blank" rel="noopener">+880 1608-489646</a></div><div class="contactLine"><b>Address</b><span>Shaktala, RAB Office Road, Adarsha Sadar, Cumilla 3500, Bangladesh</span></div></div><form id="inquiryForm" class="inquiry"><label>Your name<input id="inqName" required placeholder="Full name"></label><label>Phone number<input id="inqPhone" required type="tel" placeholder="01XXXXXXXXX"></label><label>Service required<select id="inqService"><option>Digital Topographic Survey</option><option>RTK GNSS Survey</option><option>Drone Survey</option><option>Construction Survey</option><option>Land & Mouza Mapping</option><option>Survey Training</option><option>Other</option></select></label><label>Message<textarea id="inqMessage" rows="3" placeholder="Tell us about your project"></textarea></label><button class="btn primary full">Send inquiry on WhatsApp</button></form></div></section>
-</main><footer><div class="container footer"><div><a class="logo light" href="#home">G<span>V</span><small>GEOVEX SURVEY & ENGINEERING</small></a><p>Accurate Survey, Reliable Solutions.</p></div><div>© <span id="year"></span> GEOVEX Survey & Engineering</div></div></footer>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">SURVEYING · MAPPING · ENGINEERING</p>
+    <h1>Accurate field data.<br><em>Confident decisions.</em></h1>
+    <p>Digital land surveying and geospatial engineering support for property, infrastructure and construction projects across Bangladesh.</p>
+    <div class="hero-actions"><a class="btn" href="#contact">Request a Quote</a><a class="btn btn-outline" href="https://wa.me/8801608489646" target="_blank" rel="noopener">WhatsApp Us</a></div>
+  </div>
+  <div class="hero-visual" aria-label="Geospatial survey visual"><div class="map-grid"></div><div class="visual-tag">GNSS · TOTAL STATION · DRONE</div><div class="visual-coord">FIELD DATA / DIGITAL OUTPUT</div></div>
+</section>
+<section id="about" class="section">
+  <p class="eyebrow">ABOUT GEOVEX</p><h2>Survey data you can <em>build on.</em></h2>
+  <p class="lead">GEOVEX Survey & Engineering supports clients with practical land measurement, topographic data collection and mapping services. Our workflow connects field observations with clear digital outputs to support planning, design and construction decisions.</p>
+  <p>Based in Cumilla, Bangladesh, we coordinate project requirements, fieldwork and technical deliverables with a focus on accuracy, clarity and communication.</p>
+</section>
+<section id="services" class="section section-light">
+  <p class="eyebrow">WHAT WE DO</p><h2>Survey & engineering services</h2>
+  <div class="card-grid" id="servicesList">
+    <article class="info-card"><h3>Digital Topographic Survey</h3><p>Site features, levels, contours and terrain data collection.</p></article>
+    <article class="info-card"><h3>RTK GNSS & GPS Survey</h3><p>Coordinate control, positioning and georeferenced field data.</p></article>
+    <article class="info-card"><h3>Drone Survey & Mapping</h3><p>Aerial image collection, orthomosaic and terrain model workflows.</p></article>
+    <article class="info-card"><h3>Construction Survey</h3><p>Building layout, setting out, level transfer and as-built support.</p></article>
+    <article class="info-card"><h3>Land & Mouza Mapping</h3><p>Field measurement and record-map comparison support.</p></article>
+    <article class="info-card"><h3>CAD, GIS & Earthwork</h3><p>Digital drafting, GIS mapping, contour plans and volume calculations.</p></article>
+  </div>
+</section>
+<section class="section section-dark">
+  <p class="eyebrow">PROJECT SUPPORT</p><h2>Engineering support for site decisions.</h2>
+  <p>Share your project scope and location. We can discuss survey requirements and coordinate relevant investigation services with qualified providers where needed.</p>
+  <p class="fine-print">Soil investigation/testing is coordinated with qualified providers where required. GEOVEX does not claim to operate its own testing laboratory.</p>
+</section>
+<section id="projects" class="section">
+  <p class="eyebrow">FIELD EXPERIENCE</p><h2>Selected project work</h2>
+  <p>Project information and photographs are published as records are verified and approved for public display.</p>
+  <div class="card-grid" id="projectsList">
+    <article class="info-card"><h3>Topographic Survey</h3><p>Site data collection and mapping.</p></article>
+    <article class="info-card"><h3>Construction Survey</h3><p>Layout and positioning support.</p></article>
+    <article class="info-card"><h3>CAD / GIS Mapping</h3><p>Digital mapping outputs.</p></article>
+  </div>
+</section>
+<section id="training" class="section section-light">
+  <p class="eyebrow">GEOVEX TRAINING</p><h2>Surveying & software courses</h2>
+  <p>Course availability, schedule and fees are confirmed directly with GEOVEX.</p>
+  <div class="card-grid" id="coursesList">
+    <article class="info-card"><h3>Analog Survey Course</h3><p>Contact us for current course details.</p></article>
+    <article class="info-card"><h3>AutoCAD Course</h3><p>Contact us for current course details.</p></article>
+    <article class="info-card"><h3>Complete Survey Package</h3><p>Contact us for current course details.</p></article>
+  </div>
+</section>
+<section id="contact" class="section section-light">
+  <div class="contact-grid">
+    <div><p class="eyebrow">START A CONVERSATION</p><h2>Tell us about your project.</h2>
+      <p>Phone / WhatsApp: <a href="https://wa.me/8801608489646">+880 1608-489646</a></p>
+      <p>Email: <a href="mailto:info.geovexbd@gmail.com">info.geovexbd@gmail.com</a></p>
+      <p>Shaktala, RAB Office Road, Adarsha Sadar, Cumilla 3500, Bangladesh</p>
+      <div class="hero-actions"><a class="btn" href="tel:+8801608489646">Call Now</a><a class="btn btn-outline-dark" href="https://wa.me/8801608489646" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <form id="inquiryForm" class="form-card">
+      <h3>Project inquiry</h3>
+      <label>Your name<input id="inqName" name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Phone number<input id="inqPhone" name="phone" required type="tel" maxlength="25" autocomplete="tel"></label>
+      <label>Service required<select id="inqService" name="service"><option>Digital Topographic Survey</option><option>Land & Boundary Survey</option><option>RTK GNSS & GPS Survey</option><option>Drone Survey & Mapping</option><option>Construction Survey</option><option>CAD / GIS Mapping</option><option>Soil Investigation Coordination</option><option>Other</option></select></label>
+      <label>Project details<textarea id="inqMessage" name="message" maxlength="1200" rows="4"></textarea></label>
+      <button class="btn" type="submit">Send inquiry on WhatsApp</button>
+      <small id="formNote" aria-live="polite">Please review your details before sending the WhatsApp message.</small>
+      <input class="honeypot" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+  </div>
+</section>
+</main>
+<footer>© <span id="year"></span> GEOVEX Survey & Engineering · Cumilla, Bangladesh <a href="admin.html">Admin</a></footer>
 </body></html>
